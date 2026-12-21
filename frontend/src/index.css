@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  html.light {
+    --color-obsidian: 248 250 252;
+    --color-surface: 255 255 255;
+    --color-elevated: 241 245 249;
+    --color-hairline: 226 232 240;
+    --scroll-track: #f1f5f9;
+    --scroll-thumb: #cbd5e1;
+    --scroll-thumb-hover: #94a3b8;
+    --leaflet-bg: #f1f5f9;
+    --leaflet-fg: #0f172a;
+    --leaflet-border: #e2e8f0;
+  }
+
+  html.dark {
+    --color-obsidian: 8 10 15;
+    --color-surface: 15 19 26;
+    --color-elevated: 20 25 35;
+    --color-hairline: 30 37 48;
+    --scroll-track: #080a0f;
+    --scroll-thumb: #1e2530;
+    --scroll-thumb-hover: #2f3a4b;
+    --leaflet-bg: #0f131a;
+    --leaflet-fg: #f8fafc;
+    --leaflet-border: #1e2530;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: rgb(var(--color-obsidian));
+    color: #0f172a;
+  }
+
+  html.dark {
+    color: #f8fafc;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: rgb(var(--color-obsidian));
+    min-height: 100vh;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
+  /* Smooth color transitions when switching themes */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  /* Preserve fast snappy interactions on transform/opacity animations and prevent chart jitter */
+  .recharts-wrapper *,
+  .leaflet-container *,
+  [class*='animate-'] {
+    transition-property: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Reusable enterprise UI utility classes */
+@layer components {
+  .card {
+    @apply bg-surface border border-hairline rounded-xl shadow-sm shadow-slate-900/[0.04] dark:shadow-none;
+  }
+
+  .card-hover {
+    @apply bg-surface border border-hairline rounded-xl shadow-sm shadow-slate-900/[0.04] dark:shadow-none transition-colors duration-200 hover:border-slate-300 dark:hover:border-slate-600/80;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-electric px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-electric-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-elevated border border-hairline px-5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors duration-150 hover:bg-slate-200/80 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emergency px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg bg-surface dark:bg-obsidian border border-hairline px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors focus:border-electric focus:outline-none focus:ring-1 focus:ring-electric;
+  }
+
+  .label-text {
+    @apply block text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5;
+  }
+}
+
+/* Leaflet theme-aware styling adjustments */
+.leaflet-container {
+  background: var(--leaflet-bg);
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--leaflet-bg);
+  color: var(--leaflet-fg);
+  border: 1px solid var(--leaflet-border);
+  border-radius: 0.75rem;
+}
+.leaflet-popup-tip {
+  background: var(--leaflet-bg);
+}
