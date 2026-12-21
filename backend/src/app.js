@@ -33,14 +33,30 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g. Postman)
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(null, true);
+
+      return callback(
+        new Error(`CORS blocked: ${origin}`)
+      );
     },
     credentials: true,
   })
 );
+
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       if (!origin || allowedOrigins.includes(origin)) {
+//         return callback(null, true);
+//       }
+//       return callback(null, true);
+//     },
+//     credentials: true,
+//   })
+// );
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -57,6 +73,12 @@ const apiLimiter = rateLimit({
   message: { message: 'Too many requests, please try again later.' },
 });
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'SMART SI HELMET Backend is running!',
+    status: 'OK'
+  });
+});
 app.use('/api', apiLimiter);
 
 app.get('/api/health', (_req, res) => {

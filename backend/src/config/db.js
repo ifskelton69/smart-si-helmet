@@ -2,8 +2,8 @@ const mongoose = require('mongoose');
 const config = require('./env');
 const logger = require('../utils/logger');
 
-const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+// const dns = require('node:dns');
+// dns.setServers(['8.8.8.8', '8.8.4.4']); for local testing, but not needed in production since the server should have proper DNS resolution.
 
 let storageMode = 'memory-demo';
 let connectionError = null;
