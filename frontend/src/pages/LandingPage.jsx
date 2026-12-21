@@ -248,7 +248,7 @@ export default function LandingPage() {
       </section>
 
       {/* PRODUCT SECTION */}
-      <section
+      {/* <section
         id="product"
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24"
       >
@@ -318,7 +318,7 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* FEATURES SECTION */}
       <section
