@@ -149,7 +149,7 @@ export default function SettingsPage() {
         </div>
       </form>
 
-      <div className="card p-5 flex items-start gap-3">
+      {/* <div className="card p-5 flex items-start gap-3">
         <ShieldAlert className="h-5 w-5 text-electric shrink-0 mt-0.5" />
         <div className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed space-y-1">
           <div className="text-sm font-medium text-slate-900 dark:text-white">Emergency Dispatch Policy</div>
@@ -160,7 +160,7 @@ export default function SettingsPage() {
             real SMS and family voice alerts when <code className="text-slate-800 dark:text-slate-300">DEMO_MODE=false</code>.
           </p>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
