@@ -155,7 +155,7 @@ export default function LandingPage() {
 
   const displayPrice = product
     ? `₹${Number(product.price).toLocaleString("en-IN")}`
-    : "₹14,999";
+    : "₹5000";
   const specs = product?.specifications || [
     { label: "Core Controller", value: "ESP32 Dual-Core 240 MHz" },
     { label: "Crash Detection", value: "MPU6050 6-Axis IMU" },
