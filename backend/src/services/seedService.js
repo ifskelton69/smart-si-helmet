@@ -319,7 +319,7 @@ async function seedDatabase() {
 
       await db.createOrder({
         orderId: orderId2,
-        userId: priya._id,
+        userId: Jane._id,
         productId: product._id,
         productName: product.name,
         quantity: 1,
@@ -330,20 +330,20 @@ async function seedDatabase() {
         orderStatus: "shipped",
         helmetSerialNumber: serial2,
         shippingAddress: {
-          fullName: priya.name,
-          email: priya.email,
-          mobile: priya.mobile,
-          line1: priya.address.line1,
-          city: priya.address.city,
-          state: priya.address.state,
-          pinCode: priya.address.pinCode,
+          fullName: Jane.name,
+          email: Jane.email,
+          mobile: Jane.mobile,
+          line1: Jane.address.line1,
+          city: Jane.address.city,
+          state: Jane.address.state,
+          pinCode: Jane.address.pinCode,
         },
         isDemoOrder: true,
       });
 
       await db.createHelmet({
         serialNumber: serial2,
-        ownerId: priya._id,
+        ownerId: Jane._id,
         orderId: orderId2,
         productId: product._id,
         modelName: product.name,
@@ -372,3 +372,4 @@ async function seedDatabase() {
 }
 
 module.exports = { seedDatabase };
+
