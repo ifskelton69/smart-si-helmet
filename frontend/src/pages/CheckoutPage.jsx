@@ -90,7 +90,7 @@ export default function CheckoutPage() {
     }
   };
 
-  const unitPrice = product?.price || 14999;
+  const unitPrice = product?.price || 5000;
   const totalAmount = unitPrice * (form.quantity || 1);
 
   return (

@@ -16,7 +16,7 @@ async function seedDatabase() {
           "Connected carbon-composite safety helmet with real-time impact response.",
         description:
           "Engineered around the ESP32 dual-core MCU, the SMART SI HELMET Pro integrates wear verification (FSR), breath alcohol interlock (MQ-3), 6-axis crash kinematics (MPU6050), biometric pulse sensing (MAX30102), Neo-6M GPS positioning, and SIM800L GSM fallback with ESP-NOW motorcycle ignition link.",
-        price: 14999,
+        price: 5000,
         currency: "INR",
         stock: 48,
         isAvailable: true,
